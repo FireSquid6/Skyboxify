@@ -307,6 +307,12 @@ java {
 }
 
 tasks {
+    jar {
+        from(rootProject.files("LICENSE", "ORIGINAL_LICENSE", "CHANGELOG.md", "THIRD_PARTY_NOTICES")) {
+            into("META-INF")
+        }
+    }
+
     processResources {
         val props = buildMap {
             put("id", mod.id)
